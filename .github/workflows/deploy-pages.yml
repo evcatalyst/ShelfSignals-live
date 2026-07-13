@@ -25,7 +25,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out the canonical ShelfSignals source
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: gitbrainlab/ShelfSignals
           ref: main
@@ -45,10 +45,10 @@ jobs:
         run: git -C upstream rev-parse HEAD > upstream/docs/upstream-commit.txt
 
       - name: Configure GitHub Pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
 
       - name: Package the ShelfSignals site
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: upstream/docs
 
