@@ -1,0 +1,57 @@
+name: Mirror ShelfSignals to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the canonical ShelfSignals source
+        uses: actions/checkout@v4
+        with:
+          repository: gitbrainlab/ShelfSignals
+          ref: main
+          path: upstream
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Verify the upstream site payload
+        shell: bash
+        run: |
+          test -f upstream/docs/index.html
+          test -f upstream/docs/data/sekula_index.json
+          test -f upstream/docs/data/book_editions.json
+
+      - name: Record the deployed upstream revision
+        shell: bash
+        run: git -C upstream rev-parse HEAD > upstream/docs/upstream-commit.txt
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Package the ShelfSignals site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: upstream/docs
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
