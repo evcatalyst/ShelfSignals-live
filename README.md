@@ -7,6 +7,7 @@ Allan Sekula Library.
 - Live mirror: <https://evcatalyst.github.io/ShelfSignals-live/>
 - Canonical source: <https://github.com/gitbrainlab/ShelfSignals>
 - Canonical site: <https://gitbrain.com/ShelfSignals/>
+- Last requested upstream revision: `gitbrainlab/ShelfSignals@1229829f60d516b3ac63ba64ca327b504036dd1c`
 
 The deployment workflow checks out `gitbrainlab/ShelfSignals@main` and serves
 its `docs/` directory without changing the application or catalog data. It runs
